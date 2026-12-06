@@ -33,6 +33,12 @@ REGION_NAMES = {
 }
 
 
+# 国服四个大区在游戏更新后已合并到同一个匹配池，界面上合并成一组
+CN_REGIONS = {"陆行鸟", "莫古力", "猫小胖", "豆豆柴"}
+CN_DC_NAME = "国服大区"          # 下拉框里大区组的内部名（选中它 = 统计全部国服服务器）
+CN_DC_LABEL = "国服"
+
+
 class Unavailable(Exception):
     """该世界/该物品没有可用的市场数据。"""
 
@@ -76,18 +82,36 @@ def world_catalog() -> list[dict]:
     """给页面下拉框用的完整服务器清单（按大区分组）。
 
     返回 [{"dc": 大区名, "label": 显示名, "worlds": [世界名...]}]
-    顺序：国服四大区在最前（本工具主要面向国服），其余按 Universalis 给出的顺序。
+
+    国服特殊处理：游戏更新后四个大区（陆行鸟 / 莫古力 / 猫小胖 / 豆豆柴）
+    已经合并到同一个数据中心的匹配池里，跨区可以一起排随机、组队。
+    虽然 Universalis 的 /data-centers 仍按旧的四个大区返回，这里也把
+    它们合并成一组「国服」。
+
+    注意「国服」不是 Universalis 认识的真实大区名，不能直接用它请求行情。
+    所以这一组额外带上 members（四个真实大区名），页面拉价时并行请求这几个
+    真实大区再合并结果；dc 字段只是分组标识。
     """
     names = fetch_worlds()
     dcs = fetch_data_centers()
-    cn = {"陆行鸟", "莫古力", "猫小胖", "豆豆柴"}
-    dcs.sort(key=lambda d: (0 if d["region"] in cn else 1))
     out = []
+    cn_worlds: list[str] = []
+    cn_regions: list[str] = []
     for dc in dcs:
         worlds = [names[i] for i in dc["worldIds"] if i in names]
-        if worlds:
-            out.append({"dc": dc["region"], "label": REGION_NAMES.get(dc["region"], dc["region"]),
-                        "worlds": worlds})
+        if not worlds:
+            continue
+        if dc["region"] in CN_REGIONS:
+            # 四个旧大区的成员累加，保持原来的顺序
+            cn_worlds.extend(w for w in worlds if w not in cn_worlds)
+            cn_regions.append(dc["region"])
+            continue
+        out.append({"dc": dc["region"], "label": REGION_NAMES.get(dc["region"], dc["region"]),
+                    "worlds": worlds})
+    # 国服放最前（本工具主要面向国服）
+    if cn_worlds:
+        out.insert(0, {"dc": CN_DC_NAME, "label": CN_DC_LABEL, "worlds": cn_worlds,
+                       "members": cn_regions, "virtual": True})
     return out
 
 
