@@ -12,11 +12,14 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
 -->
-<!-- Google Tag Manager：容器 GTM-W3NMPZ8C 负责加载 GA4 等其他标签。
-     GA4 的衡量 ID 在 GTM 后台配置，页面里不再需要 gtag('config', ...)。 -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3NMPZ8C"></script>
-
-<!-- GA4 衡量 ID：G-LF9ECTM71P（已在 GTM 容器 GTM-W3NMPZ8C 内配置，页面无需再写 gtag） -->
+<!-- Google Analytics 4：衡量 ID G-LF9ECTM71P。直接用 gtag，不经过 GTM。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LF9ECTM71P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-LF9ECTM71P');
+</script>
 
 <link rel="preconnect" href="https://universalis.app">
 <link rel="preconnect" href="https://www.googletagmanager.com">
