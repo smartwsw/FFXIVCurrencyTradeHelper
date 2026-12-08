@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>今天卖什么</title>
+<!--
+  备选：Cloudflare Web Analytics（免 cookie，可作交叉验证）。启用时才去掉注释。
+  1. https://dash.cloudflare.com/ → Web Analytics → Add a site；
+  2. 主机名填 smartwsw.github.io，模式选「Enable with JavaScript snippet」；
+  3. 把 token 填进 data-cf-beacon，去掉这两行的注释。
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
+-->
+<!-- Google Tag Manager：容器 GTM-W3NMPZ8C 负责加载 GA4 等其他标签。
+     GA4 的衡量 ID 在 GTM 后台配置，页面里不再需要 gtag('config', ...)。 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3NMPZ8C"></script>
+
+<!-- GA4 衡量 ID：G-LF9ECTM71P（已在 GTM 容器 GTM-W3NMPZ8C 内配置，页面无需再写 gtag） -->
+
 <link rel="preconnect" href="https://universalis.app">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <style>
   /* 配色：默认暗色；data-theme="light" 切亮色；data-theme="auto" 跟随系统 */
   :root {
